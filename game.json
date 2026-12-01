@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Whack a Mole",
+  "description": "Bop moles as they pop out of a garden lawn, crack helmets, catch golden moles and spare the bunnies. Free whack a mole in your browser.",
+  "about": "Whack a Mole turns a sunny back garden into an arcade cabinet. Nine molehills dot the freshly mown lawn, and furry moles keep popping out of them with twitching whiskers and blinking eyes. Tap a mole while it is up and a wooden mallet comes crashing down.\n\nNot every visitor is the same. Moles in yellow hard hats need two hits, one to dent the helmet and one to send them home. Golden moles appear for only a moment but are worth a big bonus, and in Classic mode they add three seconds to the clock. Bunnies pop up too: leave them alone, because whacking one costs points or a life.\n\nHit moles in a row to build a combo that multiplies your score. Classic mode lasts sixty seconds, while Endless keeps going until you have missed three moles or bopped three bunnies, getting faster all the time.",
+  "howToPlay": "Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, golden moles give bonus points and time, and bunnies must not be hit. Consecutive hits build a combo multiplier.",
+  "controls": [
+    {
+      "input": "Tap / click",
+      "action": "Swing the mallet"
+    },
+    {
+      "input": "Q W E / A S D / Z X C",
+      "action": "Whack holes with the keyboard"
+    },
+    {
+      "input": "Numpad 1-9",
+      "action": "Whack holes by position"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Every five hits in a row raises the score multiplier.",
+    "Golden moles vanish fast: go for them first.",
+    "A dented helmet means the next hit counts.",
+    "Watch for long ears before you swing."
+  ],
+  "faq": [
+    {
+      "question": "Is Whack a Mole free to play?",
+      "answer": "Yes. Whack a Mole is free and runs in your browser, with nothing to download."
+    },
+    {
+      "question": "What happens if I hit a bunny?",
+      "answer": "In Classic mode you lose 20 points and your combo; in Endless mode you lose one of your three lives."
+    },
+    {
+      "question": "Can I play with a keyboard?",
+      "answer": "Yes. The nine holes match the keys Q W E, A S D and Z X C, or the numeric keypad."
+    }
+  ],
+  "category": "Casual",
+  "tags": [
+    "whack a mole",
+    "reflex",
+    "arcade",
+    "casual",
+    "tap"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

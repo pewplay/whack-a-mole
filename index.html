@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Whack a Mole</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #2d4a1e; --accent: #f2b632; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Whack a Mole game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, golden moles give bonus points and time, and bunnies must not be hit. Consecutive hits build a combo multiplier.", "controls": [{"input": "Tap / click", "action": "Swing the mallet"}, {"input": "Q W E / A S D / Z X C", "action": "Whack holes with the keyboard"}, {"input": "Numpad 1-9", "action": "Whack holes by position"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Every five hits in a row raises the score multiplier.", "Golden moles vanish fast: go for them first.", "A dented helmet means the next hit counts.", "Watch for long ears before you swing."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
