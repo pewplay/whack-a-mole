@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Whack a Mole",
-  "description": "Bop moles as they pop out of a garden lawn, crack helmets, catch golden moles and spare the bunnies. Free whack a mole in your browser.",
-  "about": "Whack a Mole turns a sunny back garden into an arcade cabinet. Nine molehills dot the freshly mown lawn, and furry moles keep popping out of them with twitching whiskers and blinking eyes. Tap a mole while it is up and a wooden mallet comes crashing down.\n\nNot every visitor is the same. Moles in yellow hard hats need two hits, one to dent the helmet and one to send them home. Golden moles appear for only a moment but are worth a big bonus, and in Classic mode they add three seconds to the clock. Bunnies pop up too: leave them alone, because whacking one costs points or a life.\n\nHit moles in a row to build a combo that multiplies your score. Classic mode lasts sixty seconds, while Endless keeps going until you have missed three moles or bopped three bunnies, getting faster all the time.",
-  "howToPlay": "Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, golden moles give bonus points and time, and bunnies must not be hit. Consecutive hits build a combo multiplier.",
+  "description": "Bop moles on a garden lawn, crack helmets, catch golden moles and spare the bunnies. Solo, vs computer, 2 players or online, free in your browser.",
+  "about": "Whack a Mole turns a sunny back garden into an arcade cabinet. Nine molehills dot the freshly mown lawn, and furry moles keep popping out of them with twitching whiskers and blinking eyes. Tap a mole while it is up and a wooden mallet comes crashing down.\n\nNot every visitor is the same. Moles in yellow hard hats need two hits, one to dent the helmet and one to send them home. Golden moles appear for only a moment but are worth a big bonus, and in Classic mode they add three seconds to the clock. Bunnies pop up too: leave them alone, because whacking one costs points or a life.\n\nHit moles in a row to build a combo that multiplies your score. Classic mode lasts sixty seconds, while Endless keeps going until you have missed three moles or bopped three bunnies, getting faster all the time.\n\nYou can also race for points: against the computer (Easy, Normal or Hard), against a friend on a split lawn, or online against a rival anywhere. In every race both players get exactly the same moles in the same holes at the same moments for sixty seconds, so the fastest mallet — and the one that spares the bunnies — wins.",
+  "howToPlay": "Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, golden moles give bonus points (and time in Classic), and bunnies must not be hit. Consecutive hits build a combo multiplier. In races, both players face the same moles for 60 seconds and the highest score wins.",
   "controls": [
     {
       "input": "Tap / click",
@@ -11,7 +11,11 @@
     },
     {
       "input": "Q W E / A S D / Z X C",
-      "action": "Whack holes with the keyboard"
+      "action": "Whack holes with the keyboard (Player 1 in 2-player games)"
+    },
+    {
+      "input": "I O P / K L ; / , . /",
+      "action": "Player 2 holes in 2-player games"
     },
     {
       "input": "Numpad 1-9",
@@ -26,7 +30,8 @@
     "Every five hits in a row raises the score multiplier.",
     "Golden moles vanish fast: go for them first.",
     "A dented helmet means the next hit counts.",
-    "Watch for long ears before you swing."
+    "Watch for long ears before you swing.",
+    "In a race, a whacked bunny costs 20 points and your whole combo."
   ],
   "faq": [
     {
@@ -35,11 +40,19 @@
     },
     {
       "question": "What happens if I hit a bunny?",
-      "answer": "In Classic mode you lose 20 points and your combo; in Endless mode you lose one of your three lives."
+      "answer": "In Classic mode and in races you lose 20 points and your combo; in Endless mode you lose one of your three lives."
     },
     {
       "question": "Can I play with a keyboard?",
-      "answer": "Yes. The nine holes match the keys Q W E, A S D and Z X C, or the numeric keypad."
+      "answer": "Yes. The nine holes match the keys Q W E, A S D and Z X C, or the numeric keypad. In 2-player games the second player uses I O P, K L ; and , . /."
+    },
+    {
+      "question": "How do races work?",
+      "answer": "You and your rival — the computer, a friend on the same screen, or an online opponent — get exactly the same moles for 60 seconds. Most points wins; ties are broken by moles whacked, then accuracy, then best combo."
+    },
+    {
+      "question": "Can I play online with a friend?",
+      "answer": "Yes. Choose Online, share the room code or use quick match, and race live on the same lawn of moles."
     }
   ],
   "category": "Casual",
@@ -48,16 +61,18 @@
     "reflex",
     "arcade",
     "casual",
-    "tap"
+    "tap",
+    "multiplayer",
+    "online"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
