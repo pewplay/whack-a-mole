@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2d4a1e">
+  <meta name="theme-color" content="#3f7a26">
   <title>Whack a Mole</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
@@ -32,7 +32,7 @@
         <circle cx="60" cy="38" r="4.5" fill="#161622"/>
         <path d="M40 54h22" stroke="#161622" stroke-width="4" stroke-linecap="round"/>
         <path d="M40 68l-12 20M60 68l14 16" stroke="#2ea8a0" stroke-width="9" stroke-linecap="round"/>
-        <path d="M28 88h-8M74 84h9" stroke="#a78bfa" stroke-width="7" stroke-linecap="round"/>
+        <path d="M28 88h-8M74 84h9" stroke="#f2c14e" stroke-width="7" stroke-linecap="round"/>
       </symbol>
       <symbol id="i-mole" viewBox="0 0 100 100">
         <rect width="100" height="100" rx="16" fill="#5a9434"/>
@@ -53,38 +53,53 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden">
-      <span id="hud-mode" class="chip"></span>
-      <span id="hud-time" class="chip turn">60s</span>
-      <span id="hud-score" class="chip"></span>
-      <span id="ping" class="chip hidden"></span>
+    <!-- Zero bars: mode panel top-left, big score top-centre with the
+         clock bar under it, race lanes compact below, red fullscreen +
+         pause/sound top-right (fullscreen also in the menu), mini ping
+         bottom-left online only. Tap a mole directly: no touch buttons. -->
+    <canvas id="game" class="hidden" tabindex="0" role="img"
+      aria-label="Garden lawn with nine molehills. Tap a mole to whack it, spare the bunnies. Keys Q W E, A S D, Z X C whack the nine holes."></canvas>
+
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">Classic · 60s</div>
+      <div class="mode-sub" id="hud-mode-sub">Whack the moles, spare the bunnies</div>
     </div>
 
-    <section id="stage" class="hidden" aria-label="Whack a Mole">
+    <div id="scoreboard" class="hidden" aria-live="off">
+      <div class="sb-bar"><i></i><i></i></div>
+      <div class="sb-label" id="sb-label">SCORE</div>
+      <div class="sb-score" id="sb-score">0</div>
+      <div class="sb-sub" id="sb-sub"><b>60s</b></div>
       <div id="timebar" aria-hidden="true"><div id="timefill"></div></div>
-      <div id="track" class="hidden" aria-hidden="true">
-        <div class="lane">
-          <span class="lane-name" id="name-you">● You</span>
-          <span class="lane-score" id="score-you">0</span>
-          <div class="lane-line"></div>
-          <div id="runner-you" class="runner"><svg viewBox="0 0 100 100"><use href="#i-you"/></svg></div>
-        </div>
-        <div class="lane">
-          <span class="lane-name" id="name-rival">■ Rival</span>
-          <span class="lane-score" id="score-rival">0</span>
-          <div class="lane-line"></div>
-          <div id="runner-rival" class="runner"><svg viewBox="0 0 100 100"><use href="#i-rival"/></svg></div>
-        </div>
-        <div id="countdown" class="hidden"></div>
+    </div>
+
+    <div id="track" class="hidden" aria-hidden="true">
+      <div class="lane">
+        <span class="lane-name" id="name-you">● You</span>
+        <span class="lane-score" id="score-you">0</span>
+        <div class="lane-line"></div>
+        <div id="runner-you" class="runner"><svg viewBox="0 0 100 100"><use href="#i-you"/></svg></div>
       </div>
-      <canvas id="game" tabindex="0" role="img"
-        aria-label="Garden lawn with nine molehills. Tap a mole to whack it, spare the bunnies. Keys Q W E, A S D, Z X C whack the nine holes."></canvas>
+      <div class="lane">
+        <span class="lane-name" id="name-rival">■ Rival</span>
+        <span class="lane-score" id="score-rival">0</span>
+        <div class="lane-line"></div>
+        <div id="runner-rival" class="runner"><svg viewBox="0 0 100 100"><use href="#i-rival"/></svg></div>
+      </div>
+    </div>
+    <div id="countdown" class="hidden" aria-hidden="true"></div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
+    <div id="logbox" class="hidden">
       <p id="result" aria-live="polite"></p>
       <p id="hint">Whack the moles · leave the bunnies alone!</p>
-    </section>
+    </div>
 
     <div class="topbar">
-      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
       <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
@@ -98,7 +113,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-mole"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Whack a Mole</h1>
-            <p class="pp-start-lead">Moles are digging up the lawn! Helmets need two hits, golden moles pay a bonus, and never whack a bunny.</p>
+            <p class="pp-start-lead">Moles are digging up the lawn! Tap a mole to whack it: helmets need two hits, golden moles pay a bonus, and never whack a bunny. The red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">

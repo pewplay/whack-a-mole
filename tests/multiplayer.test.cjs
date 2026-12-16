@@ -61,7 +61,9 @@ function logErr(s) { errCount++; if (logs.length < 25) logs.push(s); }
     text: document.getElementById('ov-text').textContent,
     primary: document.getElementById('ov-primary').textContent,
     result: document.getElementById('result').textContent,
-    time: document.getElementById('hud-time').textContent,
+    time: document.getElementById('sb-sub').textContent,
+    ping: document.getElementById('ping-ms').textContent,
+    pingShown: !document.getElementById('ping').classList.contains('hidden'),
     scoreYou: document.getElementById('score-you').textContent,
     scoreRival: document.getElementById('score-rival').textContent,
     stats: window.__pewplayNetStats ? window.__pewplayNetStats() : null,
@@ -75,7 +77,7 @@ function logErr(s) { errCount++; if (logs.length < 25) logs.push(s); }
     if (!h.overlay && !g.overlay && h.time && g.time) joined = true;
     else await sleep(150);
   }
-  console.log('joined', joined, 'errors', errCount);
+  console.log('joined', joined, 'ping host/guest', (await dom(host)).ping, (await dom(guest)).ping, 'errors', errCount);
   logs.slice(0, 5).forEach(l => console.log(l));
   for (const p of [host, guest]) await p.evaluate(() => { if (document.activeElement) document.activeElement.blur(); });
 
