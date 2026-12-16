@@ -7,6 +7,10 @@
    the very same moles from a common seed; most points wins, ties broken
    by hits then accuracy then best combo. In races a golden mole pays
    points only, so both clocks end together.
+   Zero bars: mode panel top-left, big score top-centre with clock
+   bar, race lanes compact below, red fullscreen + pause/sound
+   top-right (fullscreen also in the menu), mini ping bottom-left
+   online only, tap moles directly (no touch buttons).
    Online is real time: pewplay-net.js carries score/hits, your own
    mallet and score move in the same frame as the tap, the rival runner
    is extrapolated by velocity x message age (capped), and the host
@@ -40,8 +44,10 @@
 
   /* ---------- dom ---------- */
   function $(id) { return document.getElementById(id); }
-  var hud = $('hud'), stage = $('stage'), startScr = $('start'), overlay = $('overlay');
-  var hudMode = $('hud-mode'), hudTime = $('hud-time'), hudScore = $('hud-score'), pingEl = $('ping');
+  var startScr = $('start'), overlay = $('overlay');
+  var hudMode = $('hud-mode'), hudModeName = $('hud-mode-name'), hudModeSub = $('hud-mode-sub');
+  var scoreboard = $('scoreboard'), sbLabel = $('sb-label'), sbScore = $('sb-score'), sbSub = $('sb-sub');
+  var pingEl = $('ping'), pingMs = $('ping-ms'), logbox = $('logbox'), btnPause = $('btn-pause');
   var track = $('track'), resultEl = $('result'), hintEl = $('hint');
   var timefill = $('timefill'), countdownEl = $('countdown');
   var runnerYou = $('runner-you'), runnerRival = $('runner-rival');
@@ -51,6 +57,7 @@
   var ovPrimary = $('ov-primary'), ovSecondary = $('ov-secondary');
   var canvas = $('game'), ctx = canvas.getContext('2d');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   var CW = 800, CH = 500;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -170,11 +177,23 @@
     return [{ x: 0, y: 0, w: CW, h: CH / 2 - 4 }, { x: 0, y: CH / 2 + 4, w: CW, h: CH / 2 - 4 }];
   }
   function holeCenter(rect, i) {
-    var top = rect.h * 0.16, fieldH = rect.h - top - rect.h * 0.04;
+    /* clear the overlay HUD (scoreboard, plus race lanes) at the top;
+       duo portrait hides the lanes, so its top lawn keeps solo room */
+    var race = R && R.mode !== 'solo';
+    var duoStacked = R && R.mode === 'duo' && CW < CH;
+    var portraitHud = window.innerWidth <= 700;
+    var clear = rect.y > 4 ? 12
+      : portraitHud ? (race && !duoStacked ? 268 : 196)
+      : window.innerHeight <= 520 ? (race ? 172 : 118)
+      : race ? 244 : 156;
+    var bottomPad = window.innerHeight <= 520 ? 20
+      : duoStacked && rect.y <= 4 ? 8 : 78; /* log box room */
+    var top = clear, fieldH = Math.max(110, rect.h - top - bottomPad);
     var fieldW = Math.min(rect.w - 16, fieldH * 1.55);
     var row = (i / 3) | 0, col = i % 3;
-    var rows = [0.30, 0.62, 0.94], sc = [0.72, 0.86, 1];
-    var r = Math.min(fieldW / 8.2, fieldH / 5.4);
+    var rows = [0.28, 0.60, 0.90], sc = [0.72, 0.86, 1];
+    var r = Math.min(fieldW / 7.4, fieldH / 5.2);
+    if (duoStacked) r = Math.min(r, rect.h / 10); /* same mole size on both lawns */
     return {
       x: rect.x + rect.w / 2 + (col - 1) * fieldW * 0.31 * (0.82 + sc[row] * 0.18),
       y: rect.y + top + fieldH * rows[row],
@@ -652,6 +671,7 @@
       holeBack(c);
       if (board.holes[i]) drawCritter(c, board.holes[i], now);
       holeFront(c);
+      if (coarsePointer) continue;
       ctx.fillStyle = 'rgba(255,255,255,.55)';
       ctx.font = '800 ' + Math.max(10, c.r * 0.34) + 'px system-ui,sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -672,19 +692,22 @@
       ctx.fillStyle = f.col; ctx.fillText(f.t, f.x, f.y);
     });
     ctx.globalAlpha = 1;
-    /* board label pill */
-    var label = board.mark + ' ' + board.name + ' · ' + board.score +
-      (board.combo >= 3 ? ' · combo ×' + board.combo : '') +
-      (R.mode === 'solo' && soloMode === 1 ? ' · ' + '♥'.repeat(Math.max(0, board.lives)) : '');
-    ctx.font = '800 14px system-ui,sans-serif';
-    var tw = ctx.measureText(label).width + 24;
-    ctx.fillStyle = 'rgba(22,22,34,.78)';
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(rect.x + 10, rect.y + 10, tw, 30, 15); else ctx.rect(rect.x + 10, rect.y + 10, tw, 30);
-    ctx.fill();
-    ctx.fillStyle = idx === 0 ? '#ffb59f' : '#9fe3dc';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(label, rect.x + 22, rect.y + 26);
+    /* duo only: whose lawn is whose (barely-rounded tag, never a pill);
+       every other mode reads score/combo/lives off the scoreboard */
+    if (R.mode === 'duo') {
+      var label = board.mark + ' ' + board.name + ' · ' + board.score +
+        (board.combo >= 3 ? ' · combo ×' + board.combo : '');
+      ctx.font = '800 14px system-ui,sans-serif';
+      var tw = ctx.measureText(label).width + 24;
+      ctx.fillStyle = 'rgba(255,248,234,.92)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(rect.x + rect.w - tw - 12, rect.y + rect.h - 42, tw, 30, 7);
+      else ctx.rect(rect.x + rect.w - tw - 12, rect.y + rect.h - 42, tw, 30);
+      ctx.fill();
+      ctx.fillStyle = idx === 0 ? '#c7431f' : '#177a72';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, rect.x + rect.w - tw, rect.y + rect.h - 26);
+    }
     ctx.restore();
   }
   function draw(now) {
@@ -708,29 +731,40 @@
     scoreYou.textContent = me;
     scoreRival.textContent = rv;
     var max = Math.max(600, me * 1.15, rv * 1.15);
-    runnerYou.style.left = 'calc(34px + ' + (clamp(me / max, 0, 1) * 100) + '% - ' + (clamp(me / max, 0, 1) * 68) + 'px)';
-    runnerRival.style.left = 'calc(34px + ' + (clamp(rv / max, 0, 1) * 100) + '% - ' + (clamp(rv / max, 0, 1) * 68) + 'px)';
+    runnerYou.style.left = 'calc(118px + ' + (clamp(me / max, 0, 1) * 100) + '% - ' + (clamp(me / max, 0, 1) * 236) + 'px)';
+    runnerRival.style.left = 'calc(118px + ' + (clamp(rv / max, 0, 1) * 100) + '% - ' + (clamp(rv / max, 0, 1) * 236) + 'px)';
   }
   function updateHud() {
     if (!R) return;
-    var p = R.players[0];
+    var p = R.players[0], left, low = false;
     if (R.mode === 'solo' && soloMode === 1) {
-      hudTime.textContent = '♥'.repeat(Math.max(0, p.lives)) || '♥';
-      hudTime.classList.toggle('low', p.lives <= 1);
+      left = null;
+      low = p.lives <= 1;
       timefill.style.width = (clamp(p.lives / 3, 0, 1) * 100) + '%';
-      timefill.classList.toggle('low', p.lives <= 1);
+      timefill.classList.toggle('low', low);
     } else {
-      var left = R.mode === 'solo' ? p.timeLeft : RACE_S - R.elapsed;
+      left = R.mode === 'solo' ? p.timeLeft : RACE_S - R.elapsed;
       if (R.phase === 'count' || R.phase === 'demo') left = R.mode === 'solo' && R.frozenLeft != null ? R.frozenLeft : RACE_S;
       left = Math.max(0, left);
-      hudTime.textContent = Math.ceil(left) + 's';
-      hudTime.classList.toggle('low', left < 10 && R.phase === 'run');
+      low = left < 10 && R.phase === 'run';
       timefill.style.width = (clamp(left / 60, 0, 1) * 100) + '%';
-      timefill.classList.toggle('low', left < 10 && R.phase === 'run');
+      timefill.classList.toggle('low', low);
     }
-    hudScore.textContent = R.mode === 'duo'
-      ? '● ' + R.players[0].score + ' · ■ ' + R.players[1].score
-      : p.score + ' pts' + (p.combo >= 3 ? ' · combo ×' + p.combo : '');
+    var clock = left === null ? ('♥'.repeat(Math.max(0, p.lives)) || '♥') : Math.ceil(left) + 's';
+    if (R.mode === 'solo') {
+      sbLabel.textContent = 'SCORE';
+      sbScore.textContent = p.score;
+      sbSub.innerHTML = '<b>' + clock + '</b>' +
+        (p.combo >= 3 ? ' · combo ×' + p.combo : '') +
+        (soloMode === 1 ? ' · ' + p.hits + ' whacked' : '');
+    } else {
+      sbLabel.textContent = R.mode === 'duo' ? '● PLAYER 1 — ■ PLAYER 2'
+        : R.mode === 'cpu' ? '● YOU — ■ BOT' : '● YOU — ■ RIVAL';
+      sbScore.textContent = p.score + ' – ' + rivalScore();
+      sbSub.innerHTML = '<b>' + clock + '</b>' +
+        (p.combo >= 3 ? ' · combo ×' + p.combo : '') + ' · most points wins';
+    }
+    sbScore.classList.toggle('low', low);
     drawLanes();
   }
   function updateRecord() {
@@ -738,14 +772,21 @@
       'Best Classic ' + sget('best', 0) + ' · Best Endless ' + sget('bestEndless', 0) +
       ' · Games ' + sget('played', 0) + ' · Wins ' + sget('wins', 0);
   }
-  function showStage(modeLabel, race, youName, rivalName) {
+  function showStage(modeLabel, race, youName, rivalName, sub) {
     startScr.classList.add('hidden');
     overlay.classList.add('hidden');
-    stage.classList.remove('hidden');
-    hud.classList.remove('hidden');
-    hudMode.textContent = modeLabel;
+    canvas.classList.remove('hidden');
+    hudMode.classList.remove('hidden');
+    scoreboard.classList.remove('hidden');
+    logbox.classList.remove('hidden');
+    btnPause.classList.remove('hidden');
+    hudModeName.textContent = modeLabel;
+    if (sub) hudModeSub.textContent = sub;
     track.classList.toggle('hidden', !race);
     if (race) { nameYou.textContent = youName; nameRival.textContent = rivalName; }
+    document.body.classList.toggle('online', !!(R && R.mode === 'online'));
+    document.body.classList.toggle('duo', !!(R && R.mode === 'duo'));
+    document.body.classList.toggle('race', !!race);
     pingEl.classList.toggle('hidden', !(R && R.mode === 'online'));
     resize();
     requestAnimationFrame(resize);
@@ -754,8 +795,14 @@
     leaveOnline();
     R = null; paused = false;
     overlay.classList.add('hidden');
-    stage.classList.add('hidden');
-    hud.classList.add('hidden');
+    canvas.classList.add('hidden');
+    hudMode.classList.add('hidden');
+    scoreboard.classList.add('hidden');
+    logbox.classList.add('hidden');
+    track.classList.add('hidden');
+    pingEl.classList.add('hidden');
+    btnPause.classList.add('hidden');
+    document.body.classList.remove('online', 'duo', 'race');
     startScr.classList.remove('hidden');
     updateRecord();
   }
@@ -793,7 +840,6 @@
   function countdown(ms, done) {
     R.phase = 'count';
     countdownEl.classList.remove('hidden');
-    track.classList.remove('hidden');
     var t0 = performance.now(), lastN = -1;
     (function tick() {
       if (!R || R.phase !== 'count') { countdownEl.classList.add('hidden'); return; }
@@ -820,7 +866,8 @@
   function startSolo() {
     sset('mode', soloMode);
     newRun('solo', 0);
-    showStage(soloMode ? 'Endless' : 'Classic · 60s', false);
+    showStage(soloMode ? 'Endless' : 'Classic · 60s', false, null, null,
+      soloMode ? 'Three lives, ever faster' : 'Golden moles add 3 seconds');
     hintEl.textContent = soloMode
       ? 'Three lives: a missed mole or a bopped bunny costs one. Esc pauses.'
       : 'Whack the moles · golden moles add 3 seconds · spare the bunnies!';
@@ -828,13 +875,13 @@
   }
   function startCpu() {
     newRun('cpu', (Math.random() * 0x7fffffff) | 0);
-    showStage('vs Computer · ' + LEVEL_NAMES[level], true, '● You', '■ Bot ' + LEVEL_NAMES[level]);
+    showStage('vs Computer · ' + LEVEL_NAMES[level], true, '● You', '■ Bot ' + LEVEL_NAMES[level], 'Same moles, 60 seconds');
     hintEl.textContent = 'Same moles as the bot. Most points in 60 seconds wins!';
     countdown(1950, beginRun);
   }
   function startDuo() {
     newRun('duo', (Math.random() * 0x7fffffff) | 0);
-    showStage('2 players', true, '● Player 1', '■ Player 2');
+    showStage('2 players', true, '● Player 1', '■ Player 2', 'Split lawn, same moles');
     hintEl.textContent = 'Same moles on both lawns. Player 1: Q W E / A S D / Z X C · Player 2: I O P / K L ; / , . /';
     countdown(1950, beginRun);
   }
@@ -844,6 +891,7 @@
   var KEYS_P2 = ['KeyI', 'KeyO', 'KeyP', 'KeyK', 'KeyL', 'Semicolon', 'Comma', 'Period', 'Slash'];
   var KEYS_NUM = ['Numpad7', 'Numpad8', 'Numpad9', 'Numpad4', 'Numpad5', 'Numpad6', 'Numpad1', 'Numpad2', 'Numpad3'];
   document.addEventListener('keydown', function (e) {
+    if (e.code === 'Escape' && fsElement()) return; /* Esc leaves fullscreen, no pause */
     if (e.code === 'Escape' || (e.code === 'KeyP' && R && R.mode !== 'duo')) {
       if (R && (R.phase === 'run' || paused)) { togglePause(); e.preventDefault(); }
       return;
@@ -1000,12 +1048,11 @@
   function startOnline(r) {
     room = r;
     newRun('online', 0);
-    showStage('Online race', true, '● You', '■ Rival');
+    showStage('Online race', true, '● You', '■ Rival', 'Same moles, live rival');
     resultEl.textContent = 'Connected! Setting up the race…';
     hintEl.textContent = 'Same moles as your rival. Most points in 60 seconds wins!';
     net = window.PewPlayNet.create(room, {
       rate: 20, rateRelay: 10,
-      pingEl: pingEl,
       getState: function () {
         var p = R ? R.players[0] : null;
         return p ? { s: p.score, h: p.hits, v: Math.round(myVelocity() * 100) / 100 }
@@ -1053,7 +1100,7 @@
     var keepAgain = R && { me: R.againMe, peer: R.againPeer };
     newRun('online', seed);
     if (keepAgain) { R.againMe = keepAgain.me; R.againPeer = keepAgain.peer; }
-    showStage('Online race', true, '● You', '■ Rival');
+    showStage('Online race', true, '● You', '■ Rival', 'Same moles, live rival');
     resultEl.textContent = 'Get ready…';
     drawLanes();
   }
@@ -1183,6 +1230,13 @@
           'Keep waiting', function () { R.waitShown = false; overlay.classList.add('hidden'); });
       }
     }
+    if (R && R.mode === 'online' && net) {
+      var st = net.stats();
+      if (st && st.rtt != null) {
+        pingMs.textContent = st.rtt + ' ms';
+        pingEl.className = st.rtt <= 100 ? '' : st.rtt <= 200 ? 'warn' : 'bad';
+      }
+    }
     if (R) { draw(now); updateHud(); }
   }
   requestAnimationFrame(frame);
@@ -1198,7 +1252,7 @@
     if (n === 1) {
       soloMode = 0;
       newRun('solo', 0);
-      showStage('Classic · 60s', false);
+      showStage('Classic · 60s', false, null, null, 'Golden moles add 3 seconds');
       var p = R.players[0];
       p.score = 340; p.combo = 6; p.bestCombo = 6; p.hits = 18; p.timeLeft = 38;
       R.frozenLeft = 38;
@@ -1212,7 +1266,7 @@
       hintEl.textContent = 'Whack the moles · golden moles add 3 seconds · spare the bunnies!';
     } else if (n === 2) {
       newRun('cpu', 12345);
-      showStage('vs Computer · Normal', true, '● You', '■ Bot Normal');
+      showStage('vs Computer · Normal', true, '● You', '■ Bot Normal', 'Same moles, 60 seconds');
       var me = R.players[0];
       me.score = 640; me.combo = 8; me.bestCombo = 11; me.hits = 26;
       R.bot.score = 520; R.bot.hits = 22;
@@ -1223,7 +1277,7 @@
       hintEl.textContent = 'Same moles as the bot. Most points in 60 seconds wins!';
     } else {
       newRun('duo', 999);
-      showStage('2 players', true, '● Player 1', '■ Player 2');
+      showStage('2 players', true, '● Player 1', '■ Player 2', 'Split lawn, same moles');
       R.players[0].score = 480; R.players[0].combo = 5; R.players[0].hits = 20;
       R.players[1].score = 430; R.players[1].combo = 3; R.players[1].hits = 18;
       R.elapsed = 30; R.frozenLeft = 30;
@@ -1237,6 +1291,32 @@
     resize();
     updateHud();
   }
+
+  /* ---------- fullscreen: red button in the game, menu included.
+     iPhone Safari has no element fullscreen: the button stays hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. ---------- */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', function () { syncFs(); resize(); });
+  document.addEventListener('webkitfullscreenchange', function () { syncFs(); resize(); });
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
 
   /* ---------- start screen wiring ---------- */
   function syncSegs() {

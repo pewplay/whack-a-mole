@@ -6,7 +6,7 @@ Bop moles on a garden lawn, crack helmets, catch golden moles and spare the bunn
 
 ## How to play
 
-Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, golden moles give bonus points (and time in Classic), and bunnies must not be hit. Consecutive hits build a combo multiplier. In races, both players face the same moles for 60 seconds and the highest score wins.
+Tap or click a mole while it is out of its hole to whack it — no buttons needed on touch screens. The red button at the top right switches to fullscreen, and online races show a small ping readout at the bottom left. Helmet moles need two hits, golden moles give bonus points (and time in Classic), and bunnies must not be hit. Consecutive hits build a combo multiplier. In races, both players face the same moles for 60 seconds and the highest score wins.
 
 | Input | Action |
 |---|---|
@@ -15,6 +15,7 @@ Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, 
 | I O P / K L ; / , . / | Player 2 holes in 2-player games |
 | Numpad 1-9 | Whack holes by position |
 | Esc / P | Pause |
+| Red button (top right) | Fullscreen on or off |
 
 ## Run it locally
 

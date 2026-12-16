@@ -3,7 +3,7 @@
   "title": "Whack a Mole",
   "description": "Bop moles on a garden lawn, crack helmets, catch golden moles and spare the bunnies. Solo, vs computer, 2 players or online, free in your browser.",
   "about": "Whack a Mole turns a sunny back garden into an arcade cabinet. Nine molehills dot the freshly mown lawn, and furry moles keep popping out of them with twitching whiskers and blinking eyes. Tap a mole while it is up and a wooden mallet comes crashing down.\n\nNot every visitor is the same. Moles in yellow hard hats need two hits, one to dent the helmet and one to send them home. Golden moles appear for only a moment but are worth a big bonus, and in Classic mode they add three seconds to the clock. Bunnies pop up too: leave them alone, because whacking one costs points or a life.\n\nHit moles in a row to build a combo that multiplies your score. Classic mode lasts sixty seconds, while Endless keeps going until you have missed three moles or bopped three bunnies, getting faster all the time.\n\nYou can also race for points: against the computer (Easy, Normal or Hard), against a friend on a split lawn, or online against a rival anywhere. In every race both players get exactly the same moles in the same holes at the same moments for sixty seconds, so the fastest mallet — and the one that spares the bunnies — wins.",
-  "howToPlay": "Tap a mole while it is out of its hole to whack it. Helmet moles need two hits, golden moles give bonus points (and time in Classic), and bunnies must not be hit. Consecutive hits build a combo multiplier. In races, both players face the same moles for 60 seconds and the highest score wins.",
+  "howToPlay": "Tap or click a mole while it is out of its hole to whack it — no buttons needed on touch screens. Helmet moles need two hits, golden moles give bonus points (and time in Classic), and bunnies must not be hit. Consecutive hits build a combo multiplier. In races, both players face the same moles for 60 seconds and the highest score wins. The red button at the top right switches to fullscreen.",
   "controls": [
     {
       "input": "Tap / click",
@@ -24,6 +24,10 @@
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Red button (top right)",
+      "action": "Fullscreen on or off"
     }
   ],
   "tips": [
@@ -52,7 +56,11 @@
     },
     {
       "question": "Can I play online with a friend?",
-      "answer": "Yes. Choose Online, share the room code or use quick match, and race live on the same lawn of moles."
+      "answer": "Yes. Choose Online, share the room code or use quick match, and race live on the same lawn of moles. A small ping readout sits at the bottom left during online races."
+    },
+    {
+      "question": "Can I play Whack a Mole on a phone or tablet?",
+      "answer": "Yes. Just tap the moles directly — there are no on-screen buttons to get in the way — and use the red button at the top right for fullscreen. The lawn fits portrait and landscape screens."
     }
   ],
   "category": "Casual",
