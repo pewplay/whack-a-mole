@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Whack a Mole",
-  "description": "Bop moles on a garden lawn, crack helmets, catch golden moles and spare the bunnies. Solo, vs computer, 2 players or online, free in your browser.",
+  "seoTitle": "Whack a Mole: Free 2 Player Reflex Game Online",
+  "description": "Whack a Mole free online: bop moles, crack helmets and spare the bunnies, playing solo, against the computer, with 2 players or online.",
   "about": "Whack a Mole turns a sunny back garden into an arcade cabinet. Nine molehills dot the freshly mown lawn, and furry moles keep popping out of them with twitching whiskers and blinking eyes. Tap a mole while it is up and a wooden mallet comes crashing down.\n\nNot every visitor is the same. Moles in yellow hard hats need two hits, one to dent the helmet and one to send them home. Golden moles appear for only a moment but are worth a big bonus, and in Classic mode they add three seconds to the clock. Bunnies pop up too: leave them alone, because whacking one costs points or a life.\n\nHit moles in a row to build a combo that multiplies your score. Classic mode lasts sixty seconds, while Endless keeps going until you have missed three moles or bopped three bunnies, getting faster all the time.\n\nYou can also race for points: against the computer (Easy, Normal or Hard), against a friend on a split lawn, or online against a rival anywhere. In every race both players get exactly the same moles in the same holes at the same moments for sixty seconds, so the fastest mallet — and the one that spares the bunnies — wins.",
-  "howToPlay": "Tap or click a mole while it is out of its hole to whack it — no buttons needed on touch screens. Helmet moles need two hits, golden moles give bonus points (and time in Classic), and bunnies must not be hit. Consecutive hits build a combo multiplier. In races, both players face the same moles for 60 seconds and the highest score wins. The red button at the top right switches to fullscreen.",
+  "howToPlay": "In Whack a Mole, you score by hitting moles while they are out of their holes. Tap or click them, or use keyboard keys matching the nine holes. Helmet moles need two hits, and golden moles give a big bonus, plus three seconds in Classic. Leave the bunnies alone. Hits in a row build a combo that multiplies your score.\n\nClassic lasts sixty seconds. Endless speeds up and ends after three missed moles or three bopped bunnies. In Classic and races, hitting a bunny costs 20 points and your combo. You can also race the computer, a friend on a split lawn or a rival online. Both get the same moles for 60 seconds, and the highest score wins.",
   "controls": [
     {
       "input": "Tap / click",
@@ -39,6 +40,10 @@
   ],
   "faq": [
     {
+      "question": "How do you get a high score in Whack a Mole?",
+      "answer": "Protect your combo, since every five hits in a row raises the multiplier. Go for golden moles first, finish dented helmet moles with a second hit and check for long ears before swinging."
+    },
+    {
       "question": "Is Whack a Mole free to play?",
       "answer": "Yes. Whack a Mole is free and runs in your browser, with nothing to download."
     },
@@ -56,7 +61,7 @@
     },
     {
       "question": "Can I play online with a friend?",
-      "answer": "Yes. Choose Online, share the room code or use quick match, and race live on the same lawn of moles. A small ping readout sits at the bottom left during online races."
+      "answer": "Yes. Choose Online, share the room code or use quick match, and race live on the same lawn of moles."
     },
     {
       "question": "Can I play Whack a Mole on a phone or tablet?",
